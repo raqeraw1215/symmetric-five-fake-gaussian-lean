@@ -1,0 +1,197 @@
+[
+  {
+    "source": "Zenodo",
+    "query": "Gatzweiler AND Krattenthaler AND \"Conjecture 3\"",
+    "url": "https://zenodo.org/api/records?q=Gatzweiler+AND+Krattenthaler+AND+%22Conjecture+3%22&size=25",
+    "time_utc": "2026-12-26T05:01:51.853328+00:00",
+    "total": 1,
+    "records": [
+      [
+        "24723263",
+        "Negative coefficients in shifted cyclotomic quotients: a semigroup obstruction and counterexamples to a positivity conjecture"
+      ]
+    ]
+  },
+  {
+    "source": "Zenodo",
+    "query": "\"fake Gaussian\" AND positivity",
+    "url": "https://zenodo.org/api/records?q=%22fake+Gaussian%22+AND+positivity&size=25",
+    "time_utc": "2026-12-26T05:01:55.550916+00:00",
+    "total": 0,
+    "records": []
+  },
+  {
+    "source": "Zenodo",
+    "query": "\"five consecutive complementary weights\"",
+    "url": "https://zenodo.org/api/records?q=%22five+consecutive+complementary+weights%22&size=25",
+    "time_utc": "2026-12-26T05:01:59.204108+00:00",
+    "total": 0,
+    "records": []
+  },
+  {
+    "source": "Zenodo",
+    "query": "\"five central exponents\"",
+    "url": "https://zenodo.org/api/records?q=%22five+central+exponents%22&size=25",
+    "time_utc": "2026-12-26T05:02:04.035162+00:00",
+    "total": 0,
+    "records": []
+  },
+  {
+    "source": "Zenodo",
+    "query": "\"complementary weight systems\" AND positivity",
+    "url": "https://zenodo.org/api/records?q=%22complementary+weight+systems%22+AND+positivity&size=25",
+    "time_utc": "2026-12-26T05:02:08.779940+00:00",
+    "total": 0,
+    "records": []
+  },
+  {
+    "source": "Zenodo",
+    "query": "\"arbitrary multiplicities\" AND \"Gatzweiler\"",
+    "url": "https://zenodo.org/api/records?q=%22arbitrary+multiplicities%22+AND+%22Gatzweiler%22&size=25",
+    "time_utc": "2026-12-26T05:02:12.562568+00:00",
+    "total": 0,
+    "records": []
+  },
+  {
+    "source": "Zenodo",
+    "query": "\"2502.06032\"",
+    "url": "https://zenodo.org/api/records?q=%222502.06032%22&size=25",
+    "time_utc": "2026-12-26T05:02:16.385945+00:00",
+    "total": 0,
+    "records": []
+  },
+  {
+    "source": "Zenodo",
+    "query": "\"shifted cyclotomic\"",
+    "url": "https://zenodo.org/api/records?q=%22shifted+cyclotomic%22&size=25",
+    "time_utc": "2026-12-26T05:02:20.573342+00:00",
+    "total": 6,
+    "records": [
+      [
+        "24723263",
+        "Negative coefficients in shifted cyclotomic quotients: a semigroup obstruction and counterexamples to a positivity conjecture"
+      ],
+      [
+        "24994245",
+        "Non-cyclotomic irreducibility for prime-multiple shifted cyclotomic products on almost all ternary supports and large-prime extensions"
+      ],
+      [
+        "25007880",
+        "Negative Coefficients and Semigroup Obstructions in Shifted Cyclotomic Quotients"
+      ],
+      [
+        "21793286",
+        "Split Prime Divisors in Cyclotomic Norm Layers: A Sharp Answer to Mossinghoff–Pinner Question 4.9"
+      ],
+      [
+        "21647681",
+        "The Parity-Shifted Cyclotomic Series and the Exceptional 5-Adic Resonance: Complement Lifts, Mixed Socles, and a Five-Block Filtration"
+      ],
+      [
+        "24660683",
+        "Cyclotomic Reductions, Resultant Obstructions, and Unconditional Families for Karttunen's Conjecture on Prime-Consecutive Squares (OEIS A401378)"
+      ]
+    ]
+  },
+  {
+    "source": "Zenodo",
+    "query": "Gatzweiler AND positivity",
+    "url": "https://zenodo.org/api/records?q=Gatzweiler+AND+positivity&size=25",
+    "time_utc": "2026-12-26T05:02:24.627870+00:00",
+    "total": 3,
+    "records": [
+      [
+        "24723263",
+        "Negative coefficients in shifted cyclotomic quotients: a semigroup obstruction and counterexamples to a positivity conjecture"
+      ],
+      [
+        "24541015",
+        "Rational Fibonacci–Catalan polynomials: positivity, a Coxeter classification and q-Fibonomial unimodality up to width seven"
+      ],
+      [
+        "24362745",
+        "Coefficientwise positivity for quotients of Gaussian binomial coefficients"
+      ]
+    ]
+  },
+  {
+    "source": "Zenodo",
+    "query": "\"q-binomial\" AND positivity",
+    "url": "https://zenodo.org/api/records?q=%22q-binomial%22+AND+positivity&size=25",
+    "time_utc": "2026-12-26T05:02:31.947134+00:00",
+    "total": 12,
+    "records": [
+      [
+        "24723263",
+        "Negative coefficients in shifted cyclotomic quotients: a semigroup obstruction and counterexamples to a positivity conjecture"
+      ],
+      [
+        "25065010",
+        "Exact braid-fusion positivity cone and TASEP limit for the multi-state asymmetric simple exclusion process"
+      ],
+      [
+        "21542465",
+        "Lean 4 formalization of the l = k - 4 case of the positivity conjecture for a quotient of q-binomial coefficients"
+      ],
+      [
+        "24362745",
+        "Coefficientwise positivity for quotients of Gaussian binomial coefficients"
+      ],
+      [
+        "25305644",
+        "A Sharp Master Triangular Strict Interlacing Theorem for Eulerian-Type Polynomials (Lean 4 Formalization and Preprint)"
+      ],
+      [
+        "24913601",
+        "Full Coefficient Signs of a Gaussian Binomial Double Quotient"
+      ],
+      [
+        "24150418",
+        "Unimodality and obstructions for centered differences of Gaussian polynomials"
+      ],
+      [
+        "22180976",
+        "The Odd-Even Digit Walk: Tie-Broken Symmetry, Zero-Area Returns, and Decimal Renewal Geometry"
+      ],
+      [
+        "19209429",
+        "(UPDATED) MATRIX HYBRIDS SERIES: Unified Framework for Structured Matrices, Tensor Systems, and Boolean Algebra"
+      ],
+      [
+        "24352407",
+        "On Gröchenig's Problem 4.12: Failure and Central-Dominance Repair of Beurling-Density Variation Diminution for Gaussian Shifts"
+      ],
+      [
+        "24277726",
+        "Gaussian–Gamma Lattice Kernels: Four-Term Optimized Critical-Rate Bound"
+      ],
+      [
+        "24712476",
+        "On Gröchenig's Problem 2.4 - A Two-Sided Alternation Criterion for Infinite Totally Positive Matrices and Automatic Exponential Localization"
+      ]
+    ]
+  },
+  {
+    "source": "Zenodo",
+    "query": "\"symmetric exponents\" AND \"cyclotomic\"",
+    "url": "https://zenodo.org/api/records?q=%22symmetric+exponents%22+AND+%22cyclotomic%22&size=25",
+    "time_utc": "2026-12-26T05:02:39.331997+00:00",
+    "total": 0,
+    "records": []
+  },
+  {
+    "source": "Zenodo",
+    "query": "\"regular weight systems\" AND \"positivity\"",
+    "url": "https://zenodo.org/api/records?q=%22regular+weight+systems%22+AND+%22positivity%22&size=25",
+    "time_utc": "2026-12-26T05:02:43.428457+00:00",
+    "total": 0,
+    "records": []
+  },
+  {
+    "source": "arXiv",
+    "query": "all:Gatzweiler",
+    "url": "https://export.arxiv.org/api/query?search_query=all%3AGatzweiler&max_results=40",
+    "time_utc": "2026-12-26T05:02:47.690280+00:00",
+    "error": "HTTP Error 429: Unknown Error"
+  }
+]

@@ -1,0 +1,12 @@
+/.lake/
+/.work/
+*.olean
+*.ilean
+*.zip
+__pycache__/
+*.pyc
+/paper/*.aux
+/paper/*.out
+/paper/*.log
+/paper/*.xdv
+/paper/*.synctex.gz

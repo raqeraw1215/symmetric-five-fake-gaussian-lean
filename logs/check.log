@@ -1,0 +1,30 @@
+Exact integers. Coefficient counts include internal zeros and the empty product.
+Symmetric: 0 <= s <= 20, 1 <= m <= 200, 0 <= a,b,c <= 3
+  coefficients = 13878802
+  empty = 4200
+  full_unequal = 6146
+  label_subsets = 36346044
+  one_gcd = 5284
+  outside_original_bound = 0
+  polynomial = 22200
+  separate = 36228
+  supports = 331108
+  tested = 268800
+  three_with_collision = 242
+  two_counts = 11
+  SHA256 of instance keys and coefficients = 578a7481f89701eeea73f88449324bca8b02e6f52c45e601ee56a96128dea93e
+Complementary: 0 <= s <= 10, s+2 <= C <= 2s+107, 0 <= powers <= 2, all B < C
+  coefficients = 7297946
+  empty = 1221
+  full_unequal = 3800
+  label_subsets = 2191595
+  one_gcd = 4413
+  outside_original_bound = 708
+  polynomial = 29649
+  separate = 50914
+  supports = 369461
+  tested = 287331
+  three_with_collision = 97
+  two_counts = 4
+  SHA256 of instance keys and coefficients = 396af85017aa4a2606205300be74fa69f779fff2461bb440b99332164a8b88cc
+All divisor, division, series, recurrence and subset checks passed.

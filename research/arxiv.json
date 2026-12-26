@@ -1,0 +1,147 @@
+[
+  {
+    "source": "arXiv",
+    "query": "Gatzweiler",
+    "url": "https://arxiv.org/search/?query=Gatzweiler&searchtype=all&abstracts=show&order=-announced_date_first&size=50",
+    "time_utc": "2026-12-26T05:24:37.243588+00:00",
+    "records": [
+      [
+        "2611.38489",
+        "Positivity of polynomial quotients of q-binomial coefficients"
+      ],
+      [
+        "2603.22226",
+        "Cyclotomic generating functions, empty weighted complete intersections and positivity"
+      ],
+      [
+        "2603.21021",
+        "More minor summation formulae"
+      ],
+      [
+        "2502.06032",
+        "A positivity conjecture for a quotient of $q$-binomial coefficients"
+      ]
+    ]
+  },
+  {
+    "source": "arXiv",
+    "query": "\"fake Gaussian sequences\"",
+    "url": "https://arxiv.org/search/?query=%22fake+Gaussian+sequences%22&searchtype=all&abstracts=show&order=-announced_date_first&size=50",
+    "time_utc": "2026-12-26T05:25:01.815906+00:00",
+    "records": [
+      [
+        "2502.06032",
+        "A positivity conjecture for a quotient of $q$-binomial coefficients"
+      ]
+    ]
+  },
+  {
+    "source": "arXiv",
+    "query": "\"shifted cyclotomic\"",
+    "url": "https://arxiv.org/search/?query=%22shifted+cyclotomic%22&searchtype=all&abstracts=show&order=-announced_date_first&size=50",
+    "time_utc": "2026-12-26T05:25:26.679118+00:00",
+    "records": [
+      [
+        "2609.03653",
+        "The derived set of multiple star polylogarithms"
+      ],
+      [
+        "1811.08601",
+        "Cyclotomic factors of necklace polynomials"
+      ]
+    ]
+  },
+  {
+    "source": "arXiv",
+    "query": "\"q-binomial\" AND \"positivity\" AND \"quotient\"",
+    "url": "https://arxiv.org/search/?query=%22q-binomial%22+AND+%22positivity%22+AND+%22quotient%22&searchtype=all&abstracts=show&order=-announced_date_first&size=50",
+    "time_utc": "2026-12-26T05:25:45.254366+00:00",
+    "records": [
+      [
+        "2611.38489",
+        "Positivity of polynomial quotients of q-binomial coefficients"
+      ],
+      [
+        "2502.06032",
+        "A positivity conjecture for a quotient of $q$-binomial coefficients"
+      ],
+      [
+        "1301.7651",
+        "Some divisibility properties of binomial and q-binomial coefficients"
+      ]
+    ]
+  },
+  {
+    "source": "arXiv",
+    "query": "\"complementary weight systems\"",
+    "url": "https://arxiv.org/search/?query=%22complementary+weight+systems%22&searchtype=all&abstracts=show&order=-announced_date_first&size=50",
+    "time_utc": "2026-12-26T05:26:06.856724+00:00",
+    "records": []
+  },
+  {
+    "source": "arXiv",
+    "query": "\"five consecutive complementary weights\"",
+    "url": "https://arxiv.org/search/?query=%22five+consecutive+complementary+weights%22&searchtype=all&abstracts=show&order=-announced_date_first&size=50",
+    "time_utc": "2026-12-26T05:26:20.049363+00:00",
+    "records": []
+  },
+  {
+    "source": "arXiv",
+    "query": "\"five central exponents\"",
+    "url": "https://arxiv.org/search/?query=%22five+central+exponents%22&searchtype=all&abstracts=show&order=-announced_date_first&size=50",
+    "time_utc": "2026-12-26T05:26:42.099661+00:00",
+    "records": []
+  },
+  {
+    "source": "arXiv",
+    "query": "Gatzweiler AND \"arbitrary multiplicities\"",
+    "url": "https://arxiv.org/search/?query=Gatzweiler+AND+%22arbitrary+multiplicities%22&searchtype=all&abstracts=show&order=-announced_date_first&size=50",
+    "time_utc": "2026-12-26T05:27:01.269188+00:00",
+    "records": []
+  },
+  {
+    "source": "arXiv",
+    "query": "\"fake Gaussian\" AND symmetric",
+    "url": "https://arxiv.org/search/?query=%22fake+Gaussian%22+AND+symmetric&searchtype=all&abstracts=show&order=-announced_date_first&size=50",
+    "time_utc": "2026-12-26T05:27:20.046139+00:00",
+    "records": []
+  },
+  {
+    "source": "arXiv",
+    "query": "\"weight systems\" AND quasihomogeneous AND \"gcd\"",
+    "url": "https://arxiv.org/search/?query=%22weight+systems%22+AND+quasihomogeneous+AND+%22gcd%22&searchtype=all&abstracts=show&order=-announced_date_first&size=50",
+    "time_utc": "2026-12-26T05:27:31.317225+00:00",
+    "records": []
+  },
+  {
+    "source": "arXiv",
+    "query": "\"weighted complete intersections\" AND \"positivity\"",
+    "url": "https://arxiv.org/search/?query=%22weighted+complete+intersections%22+AND+%22positivity%22&searchtype=all&abstracts=show&order=-announced_date_first&size=50",
+    "time_utc": "2026-12-26T05:27:42.273127+00:00",
+    "records": [
+      [
+        "2609.11825",
+        "Hodge level and effective non-vanishing for smooth weighted complete intersections"
+      ],
+      [
+        "2603.22226",
+        "Cyclotomic generating functions, empty weighted complete intersections and positivity"
+      ],
+      [
+        "2403.14991",
+        "Key varieties for prime $\\mathbb{Q}$-Fano threefolds defined by Jordan algebras of cubic forms. Part I"
+      ],
+      [
+        "1511.03238",
+        "Gorenstein stable surfaces with $K_X^2 = 1$ and $p_g>0$"
+      ]
+    ]
+  },
+  {
+    "source": "arXiv",
+    "query": "\"Hertling\" AND \"regular weight systems\"",
+    "url": "https://arxiv.org/search/?query=%22Hertling%22+AND+%22regular+weight+systems%22&searchtype=all&abstracts=show&order=-announced_date_first&size=50",
+    "time_utc": "2026-12-26T05:27:53.624486+00:00",
+    "records": []
+  }
+]

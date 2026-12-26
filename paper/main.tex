@@ -1,0 +1,474 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173753}
+\definecolor{link}{HTML}{145978}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+ pdftitle={Coefficientwise Positivity for Five Consecutive Complementary Weights},
+ pdfsubject={A Five-Position Family of Symmetric Fake Gaussian Polynomials},
+ pdfauthor={AI-assisted research manuscript}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Five consecutive complementary weights}}
+\fancyhead[R]{\small\color{ink}26 December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb Z_{\ge 0}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,\textup{#1}}}
+\newcommand{\noteurl}[2]{\href{https://github.com/FlareZ123/sniper/blob/45f5eec7cb99ce77184f13448005e822bca3db9c/problems/shifted-cyclotomic-positivity/im-results/#1.md}{#2}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{ink}Coefficientwise Positivity for Five Consecutive\\[3pt]Complementary Weights\par}
+\vspace{7pt}
+{\large A Five-Position Family of Symmetric Fake Gaussian Polynomials\par}
+\vspace{7pt}
+{\small Research manuscript \quad$\cdot$\quad 26 December 2026\par}
+\end{center}
+
+\begin{abstract}
+Let \(B_1,\ldots,B_r\) be positive integers in an interval of diameter
+four, with repetitions allowed, and suppose \(A_i=C-B_i>0\).
+We prove that polynomiality of
+\(\prod_i(1-q^{A_i})/(1-q^{B_i})\) implies coefficientwise
+nonnegativity. This settles the five central positions of
+Gatzweiler and Krattenthaler's Conjecture~3 for arbitrary padding
+and multiplicities at a single prescribed shift.
+The proof converts counts of multiples into additive semigroup inequalities.
+A third missing weight can occur at diameter four. If its targets
+overlap the count for a colliding pair, reflection about the middle
+position gives an explicit representation of its missing complement.
+The results are formalized in Lean~4.
+\end{abstract}
+
+\section{Introduction}
+For \(s,a,b,c\in\N\) and \(m\in\Z_{>0}\), set
+\[
+   (e_1,e_2,e_3,e_4,e_5)=(a,b,c,b,a),\qquad
+   D_s(q)=\prod_{j=1}^5(1-q^{s+j})^{e_j}.
+\]
+The quotient \(D_{m+s}/D_s\) corresponds to the symmetric vector
+\((0^s,a,b,c,b,a,0^s)\), where \(0^s\) denotes \(s\) successive zeros.
+Gatzweiler and Krattenthaler~\cite{GK} describe numerical tests of this
+family in footnote~2. Their Remark~7(2) treats one, two and three
+central positions. The four-position theorem~\cite{Four} handles
+\((0^s,a,b,b,a,0^s)\). We retain the single-shift hypothesis of
+Conjecture~3 throughout. Stanton's earlier formulation, discussed
+in \cite[Remark~2(3)]{GK}, assumes polynomiality for every positive shift.
+
+\section{Main theorem}
+\begin{theorem}\label{main}
+Let \(r,s,C\in\N\). Take \(B_i\in\{s+1,\ldots,s+5\}\) with
+\(B_i<C\) for \(1\le i\le r\), and put \(A_i=C-B_i\).
+Allow arbitrary repetitions. Then
+\[
+ P(q)=\prod_{i=1}^r\frac{1-q^{A_i}}{1-q^{B_i}}\in\Z[q]
+ \quad\Longrightarrow\quad P(q)\in\N[q].
+\]
+In particular, \(C\ge 2s+7\) suffices for the required positivity of the \(A_i\).
+\end{theorem}
+\begin{corollary}\label{sym}
+For every \(s,a,b,c\in\N\) and \(m\in\Z_{>0}\), if \(D_{m+s}/D_s\in\Z[q]\),
+then all its coefficients are nonnegative.
+\end{corollary}
+Here \(r=2a+2b+c\) in the application. The proof of Theorem~\ref{main}
+allows the five multiplicities to vary independently. As an illustration of the quantifier on \(m\),
+the example with \(s=5\) and \((a,b,c)=(1,2,2)\) in Section~\ref{examples}
+is polynomial at \(m=63\). At \(m=1\), none of its numerator degrees
+\(7,\ldots,11\) is divisible by the denominator weight \(6\).
+
+\newpage
+\section{Divisibility and semigroup conditions}
+Write \([r]=\{1,\ldots,r\}\) and \(V_d(B)=\{i\in[r]:d\mid B_i\}\),
+with \(V_d(A)\) defined in the same way. At a primitive \(d\)-th root of
+unity the factor \(1-q^n\), \(n>0\), has a simple zero if \(d\mid n\)
+and is nonzero otherwise. This follows by differentiation.
+Polynomiality therefore gives
+\begin{equation}\label{counts}
+             \card{V_d(B)}\le\card{V_d(A)}\qquad(d\ge1).
+\end{equation}
+Conversely, cyclotomic factorization gives polynomiality from
+\eqref{counts}. It suffices to test at most eight moduli, namely
+\(2,3,4,s+1,\ldots,s+5\). The counts at \(1\) agree. If \(d>4\)
+divides a weight, only one value \(x\) in the interval is divisible
+by \(d\), so \(V_d(B)=V_x(B)\) and \(V_x(A)\subseteq V_d(A)\).
+
+For \(I\subseteq[r]\) write
+\[
+ G_I=\gen{B_i:i\in I}=\left\{\sum_{i\in I}c_iB_i:c_i\in\N\right\}.
+\]
+By Propositions~3.3 and~3.6 of Gatzweiler, Levic\'an-Santib\'a\~nez and
+Yoshida~\cite{GLY}, it suffices to prove
+\begin{equation}\label{hall}
+       \card I\le \card{\{k\in[r]:A_k\in G_I\}}
+                   \qquad (I\subseteq[r]).
+\end{equation}
+This is condition (C2) of Hertling and Mase~\cite[\S5]{HM}.
+For two positive lists of the same length \(r>0\), condition \eqref{hall} gives a homogeneous regular sequence of degrees \(A_i\)
+in a polynomial ring over \(\mathbb C\) with variable weights \(B_i\).
+Quotienting by each regular element of degree \(A_i\) multiplies the
+Hilbert series by \(1-q^{A_i}\). Thus \(P(q)\) counts the dimensions
+of the graded pieces. For \(r=0\) the product is \(1\).
+Both \eqref{counts} and \eqref{hall} count labels, so equal degrees
+contribute separately.
+
+In \eqref{hall}, replacing \(G_I\) by the group of integer linear
+combinations of the selected weights gives a weaker condition. For
+nonempty \(I\) this group is \(d\Z\) with \(d=\gcd(B_i:i\in I)\),
+so \eqref{counts} gives the weaker condition immediately. See also Hertling and Kurbel~\cite[Lemma~2.5]{HK}
+for the two-generator argument.
+
+\begin{lemma}[Two generators]\label{coins}
+Let \(x,y,M\) be positive integers with \(x\mid M\) and \(y\mid M\).
+If \(t\in\N\), \(\gcd(x,y)\mid t\) and \(M<t+x+y\), then
+\(t\in\gen{x,y}\).
+\end{lemma}
+\begin{proof}
+The generalized Chinese remainder theorem gives
+\(u\equiv0\pmod{x}\), \(u\equiv t\pmod{y}\) with
+\(0\le u<\operatorname{lcm}(x,y)\le M\).
+Since \(M-u\) is a positive multiple of \(x\),
+\(u\le M-x<t+y\). If \(u>t\), the positive multiple \(u-t\) of \(y\)
+would be smaller than \(y\). Hence \(t=u+(t-u)\) has the required form.
+\end{proof}
+
+\section{Missing weights and shared targets}\label{sec:missing}
+Fix \(I\subseteq[r]\) and set \(G=G_I\). Put
+\[
+ K=\{k:A_k\in G\},\qquad D=I\setminus K,\qquad
+ T=K\setminus I,\qquad U=\{B_i:i\in D\}.
+\]
+It suffices to prove \(\card D\le\card T\), by cancelling \(I\cap K\).
+Call \(x\in U\) a \emph{missing weight}. Thus \(x\in G\) and \(C-x\notin G\).
+A \emph{target} of \(x\) is a label \(h\) with \(x\mid A_h\). At least one
+exists by \eqref{counts}. If \(A_h=ux\) then \(u\ge1\), \(A_h\in G\) and
+\begin{equation}\label{transfer}
+                    C-x=(u-1)x+B_h .
+\end{equation}
+Consequently \(B_h\notin G\) and \(h\in T\). Two distinct missing weights
+\emph{collide} if they share a target.
+
+\newpage
+\begin{lemma}[A count at the gcd]\label{gcd}
+Suppose \(x<y\) in \(U\) share a target of degree \(M=A_h\), and set
+\(g=\gcd(x,y)\). Then
+\[
+     2\le g\le y-x,\qquad g\nmid C,\qquad V_g(A)\subseteq T.
+\]
+In fact \(B_k\notin G\) for every \(k\in V_g(A)\).
+No \(z\in U\) satisfies \(z\equiv C\pmod g\).
+\end{lemma}
+\begin{proof}
+If \(g\mid C\), apply Lemma~\ref{coins} to \(t=C-x\).
+We have \(t>0\), \(g\mid t\) and \(t+x+y=C+y>M\).
+This represents \(C-x\), a contradiction. Hence \(g\nmid C\),
+so \(g\ge2\). Also \(g\mid y-x\).
+
+Fix \(k\in V_g(A)\). If \(g=x\), then \(k\) is already a target
+of \(x\), and \eqref{transfer} applies. Suppose \(g<x\).
+Now \(x\ge2g\) and \(y\ge x+g\ge6\). Since \(M=y\) would imply
+\(x\mid y\) and \(g=x\), we have \(M\ge2y\). The diameter bound gives
+\[
+ M-A_k=B_k-B_h\le4,\qquad
+ A_k\ge2y-4\ge x,\qquad M<A_k+y.
+\]
+Therefore \(t=A_k-x\) is a nonnegative multiple of \(g\) and
+\(M<t+x+y\). One application of Lemma~\ref{coins} gives \(t\in G\).
+Adding back \(x\) yields \(A_k\in G\). Adding \(B_k\) would give
+\(C-x=t+B_k\), so \(B_k\notin G\), as claimed.
+Finally \(z\equiv C\pmod g\) would place the label of a missing weight
+in \(V_g(A)\subseteq T\), which is impossible.
+\end{proof}
+
+The estimate \(y\ge4\) in the four-position argument~\cite{Four}
+would allow equality here. For example, take \(C=9\),
+\(B=(1,2,4,5)\), \(A=(8,7,5,4)\) and select \(2,4\).
+Both are missing, yet \(M=8=A_4+4\). In this case \(g=x=2\),
+so the direct target argument suffices. For \(g<x\) the improved
+bound also dispenses with any size hypothesis on \(C\) beyond
+positivity of the complements.
+
+\begin{lemma}\label{three}
+There are at most three distinct missing weights.
+\end{lemma}
+\begin{proof}
+If at least four values were missing, at most one position could lie
+outside \(G\). Every missing weight has a target, and every target weight
+lies outside \(G\) by \eqref{transfer}. Hence all targets have the same
+weight and thus the same degree. Every pair of distinct missing weights
+then collides. By Lemma~\ref{gcd} each pair is separated by at least two.
+Four such values span at least six, contradicting the diameter bound.
+\end{proof}
+
+\section{Classification of exceptional configurations}
+If any collision has gcd two, Lemma~\ref{gcd} makes \(C\) odd and
+excludes every odd missing weight. The count at two then covers \(D\).
+For the rest of this section suppose that \emph{every} collision has
+gcd at least three. Thus any two distinct missing weights sharing a
+target differ by at least three.
+
+Lemma~\ref{gcd} leaves only \(g=3\) and \(g=4\) to consider.
+For \(g=4\) the two colliding weights occupy the endpoints.
+For \(g=3\), two distinct outside weights can still lie in the same
+residue class. The following identity deals with this possibility.
+
+\begin{lemma}[Reflection]\label{mirror}
+Let \(u,z\in G\) be positive, and let \(M=C-w\) be a numerator
+degree with \(w=B_h\). If \(u\mid M\) and \(2z=w+u\), then \(C-z\in G\).
+\end{lemma}
+\begin{proof}
+Since \(M>0\), \(M-u\) is a nonnegative multiple of \(u\). Hence
+\begin{equation}\label{mid}
+               C-z=M+w-z=z+(M-u)\in G .\qedhere
+\end{equation}
+\end{proof}
+
+\newpage
+\begin{lemma}[Disjoint targets]\label{reflection}
+Suppose all collisions have gcd at least three. Let \(x<y\) collide at \(M=C-w\),
+and put \(g=\gcd(x,y)\). If \(z\in U\) and \(g\nmid z\), then
+\[
+                      V_g(A)\cap V_z(A)=\varnothing.
+\]
+\end{lemma}
+\begin{proof}
+Suppose that a label in the intersection has degree \(N=C-v\).
+The three values \(x,y,z\) are distinct, and both \(w\) and \(v\)
+are outside \(G\) by \eqref{transfer}. If \(N=M\), all three values
+divide \(M\), even if the labels giving \(M\) and \(N\) differ.
+The resulting pairwise distances are at least three, which is impossible.
+
+If \(N\ne M\), the nonzero difference \(M-N=v-w\) is divisible by \(g\),
+so \(\lvert v-w\rvert\ge3\).
+The five distinct values \(x,y,z,w,v\) now exhaust the interval.
+Writing \(L=s+1\), the pairs \(\{x,y\}\) and \(\{w,v\}\) are disjoint,
+and each has distance at least three. A pair of endpoints would leave
+only three consecutive positions, precluding the other pair. The only
+possible positions are shown below. Each row allows both orders of
+the outside weights \(w,v\), marked by asterisks.
+\[
+\begin{array}{c@{\quad}ccccc}
+\toprule
+ \text{position}& L&L+1&L+2&L+3&L+4\\
+\midrule
+ \text{first arrangement} &x& \ast & z & y & \ast\\
+ \text{second arrangement}&\ast& x & z & \ast & y\\
+\bottomrule
+\end{array}
+\]
+In particular \(g=3\). Reflection in \(z=L+2\) sends either outside
+weight to one of the colliding weights. Hence \(u=2z-w\) belongs to
+\(\{x,y\}\). Thus \(u\mid M\), and Lemma~\ref{mirror}
+gives \(C-z\in G\), contradicting \(z\in U\). No strict lower bound
+on \(M\) beyond positivity enters this reflection, so the argument
+includes \(M=\operatorname{lcm}(x,y)\).
+\end{proof}
+
+\section{Proof of the complementary theorem}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix \(I\) and use the notation of Section~\ref{sec:missing}.
+If there is no collision, the sets \(V_x(A)\), \(x\in U\), are
+pairwise disjoint subsets of \(T\). Each fibre of \(D\to U\) above \(x\)
+has size at most \(\card{V_x(B)}\). Thus
+\[
+  \card D\le\sum_{x\in U}\card{V_x(B)}
+          \le\sum_{x\in U}\card{V_x(A)}\le\card T .
+\]
+If there is a collision, choose a colliding pair \(x<y\) minimizing
+\(g=\gcd(x,y)\).
+If every missing weight is divisible by \(g\), Lemma~\ref{gcd} gives
+\[
+        \card D\le\card{V_g(B)}\le\card{V_g(A)}\le\card T .
+\]
+This covers in particular the case \(g=2\).
+
+If \(g\nmid z\) for some \(z\in U\), every collision has gcd at least three
+by minimality of \(g\), and \(U=\{x,y,z\}\) by
+Lemma~\ref{three}. We have \(D\subseteq V_g(B)\cup V_z(B)\).
+The corresponding numerator sets lie in \(T\) and are disjoint
+by Lemma~\ref{reflection}. Consequently
+\[
+ \card D\le \card{V_g(B)}+\card{V_z(B)}
+ \le \card{V_g(A)}+\card{V_z(A)}
+ =\card{V_g(A)\cup V_z(A)}\le\card T .
+\]
+The first inequality permits overlaps on the denominator side.
+In all cases \eqref{hall} follows, so the complete-intersection
+criterion proves the assertion.
+\end{proof}
+
+\section{The symmetric five-position consequence}
+\begin{proof}[Proof of Corollary~\ref{sym}]
+Give \(s+j\) exactly \(e_j\) labels and take \(C=m+2s+6\).
+The complements are \(m+s+6-j\), and \(e_{6-j}=e_j\).
+Reversing the numerator therefore identifies \(P\) with \(D_{m+s}/D_s\).
+The bound \(m\ge1\) gives \(C\ge2s+7\), so Theorem~\ref{main} applies.
+Zero multiplicities omit the corresponding blocks. If all are zero,
+the identity reduces to \(P=1\).
+\end{proof}
+
+\newpage
+\section{Examples and related work}\label{examples}
+\paragraph{Three missing values.}
+For \(s=3\), \(m=49\) and \((a,b,c)=(1,2,2)\), we have \(C=61\) and
+\[
+ B=(4,5,5,6,6,7,7,8),\qquad A=(57,56,56,55,55,54,54,53).
+\]
+For \(d=1,\ldots,8\) the denominator counts are
+\((8,4,2,2,2,2,2,1)\), and the numerator counts are
+\((8,4,3,2,2,2,2,2)\).
+Select all the even weights. Their four complements are odd, so
+\(U=\{4,6,8\}\). The two labels of degree \(56\) serve \(4\) and \(8\),
+whereas \(6\) has two targets of degree \(54\). This realizes the
+two disjoint counts and shows that Lemma~\ref{three} is sharp.
+
+\paragraph{Why a bound on the number of labels matters.}
+For \(s=5\), \(m=63\) and the same powers, \(C=79\) and
+\[
+ B=(6,7,7,8,8,9,9,10),\qquad A=(73,72,72,71,71,70,70,69).
+\]
+For \(d=1,\ldots,10\), we get \((8,4,3,2,1,1,2,2,2,1)\) for \(B\)
+and \((8,4,3,2,2,2,2,2,2,2)\) for \(A\).
+Select \(6,9,9\). Their complements are missing, and their
+only divisible targets are the two \(72\)'s. The gcd count also supplies
+\(69=10\cdot6+9\).
+
+Suppose a partition of the eight complementary pairs into two
+nonempty sublists gave two polynomial quotients. In each sublist let
+\(p_j\) count copies of \(j\), for \(6\le j\le10\).
+For the whole list there is equality in \eqref{counts} at
+\(d=7,4,3,2\). Both sublists would have to attain equality at each
+of these moduli. Thus
+\[
+ p_7=p_9,\quad p_8=p_7,\quad p_6+p_9=p_7+p_{10},\quad
+ p_6+p_8+p_{10}=p_7+p_9.
+\]
+This forces \((p_6,\ldots,p_{10})=p_6(1,2,2,2,1)\).
+With just one copy of \(6\), one sublist must be empty.
+
+\paragraph{Comparison with known hypotheses.}
+The notes~\cite{SN} include the complementary reduction, a positivity
+argument with at most five labels, and a criterion requiring that
+every pair of nondivisors of \(C\) with a common target have gcd
+dividing \(C\). In the last example, \(6,9\) violate the latter condition
+and \(r=8\). Theorem~\ref{main} fixes the width while allowing any
+number of labels.
+
+When \(a=b=c>0\), the base quotient has Gaussian parameters
+\(n=m+2s+5\), \(k=s+5\), \(\ell=s\) in \cite{YZ}.
+Polynomiality of a positive power implies polynomiality of the base
+by cyclotomic valuations. This covers the equal powers.
+Newton~\cite{N} reports a result through symmetric vector length \(18\),
+which gives \(s\le6\) here. His length-\(19\) example violates
+\eqref{hall} despite having positive coefficients, so polynomiality and symmetry alone
+cannot imply \eqref{hall} in general.
+
+At \(s=7,m=88\), the weights \(8,\ldots,12\) pair with \(100,\ldots,96\).
+For \(d\le12\) the surplus in \eqref{counts} is \(a-c\) at \(5,10\),
+\(c\) at \(7\), and zero otherwise. Thus polynomiality is equivalent to
+\(c\le a\). For \(a=c=1,\ b\ge2\) these vectors have length \(19\) and
+\(2b+3\) labels. The strict bound in \cite[Theorem~3.9]{GLY} would
+require \(2\cdot12\lfloor11/2\rfloor-8=112<96\).
+
+\section{Formal verification}
+The Lean~4 project uses Lean and Mathlib v4.33.1.
+In the namespace \texttt{SymmetricFive}, the theorem
+\texttt{complementary\_five\_of\_pos} proves Theorem~\ref{main},
+and \texttt{complementary\_five} records the specialization
+\(C\ge2s+7\). The statement of \texttt{symmetric\_five} is
+\[
+ \forall s,m,a,b,c\in\N,\quad m>0\ \Longrightarrow\
+ \forall F\in\Z[X],\quad D_s F=D_{m+s}\ \Longrightarrow\
+ \forall k\in\N,\quad [X^k]F\ge0 .
+\]
+The constant term \(D_s(0)=1\) justifies the quotient interpretation.
+The proof uses primitive roots over \(\mathbb C\), establishes
+\eqref{hall} on finite sets of labels, applies the Open Math Agents
+formalization~\cite{OMA} over \(\mathbb Q\), and reflects the coefficient
+inequalities to \(\Z\). The audit also checks the expanded ten-factor
+identity and the specialization \(A_i=C-B_i\). Lean reports only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}
+for the principal declarations. The kernel checker replayed all eleven
+local modules against their imports. It also replayed \texttt{Audit}
+and its transitive imports from an empty environment.
+
+As a separate diagnostic, power-series expansion and descending
+polynomial division agreed on \(22{,}200\) polynomial cases among
+\(268{,}800\) tuples with \(0\le s\le20\), \(1\le m\le200\) and
+\(0\le a,b,c\le3\). A second test covered \(287{,}331\) complementary
+lists with their window parameters. The file \texttt{Certificates.lean}
+proves the eight-modulus criterion and certifies both eight-label
+examples. Neither general theorem uses a finite search bound.
+
+\section{Provenance}
+The four-position project~\cite{Four} supplies the missing-weight
+framework, the two-generator argument and the formalization template.
+The present proof refines the size estimate, handles a third missing
+weight by \eqref{mid}, and combines two counts when necessary.
+It recovers the four-position result at its original bound
+\(C\ge2s+6\), since this still makes all four complements positive.
+
+The requester supplied the problem and suggested the collision
+classification, including the two arrangements at gcd three.
+OpenAI Codex developed the reflection argument, wrote the manuscript
+and Lean extension, and conducted the literature and computational
+checks. The complete-intersection formalization is credited separately
+below. Priority is provisional. The work has not undergone independent
+human peer review and covers only the stated family of Conjecture~3.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{GK}
+M. Gatzweiler and C. Krattenthaler,
+\href{https://doi.org/10.1007/s11139-025-01285-2}{\emph{A positivity conjecture for a quotient of \(q\)-binomial coefficients}},
+Ramanujan J. \textbf{69} (2026), Art.~13. \arxiv{2502.06032}.
+\bibitem{GLY}
+M. Gatzweiler, F. Levic\'an-Santib\'a\~nez and A. Yoshida,
+\emph{Cyclotomic generating functions, empty weighted complete intersections
+and positivity} (2026). \arxiv{2603.22226}.
+\bibitem{HK}
+C. Hertling and R. Kurbel,
+\href{https://doi.org/10.5427/jsing.2012.4h}{\emph{On the classification of quasihomogeneous singularities}},
+J. Singularities \textbf{4} (2012), 131--153.
+\bibitem{HM}
+C. Hertling and M. Mase, \emph{The combinatorics of weight systems and
+characteristic polynomials of isolated quasihomogeneous singularities},
+J. Algebraic Combin. \textbf{56} (2022), 929--954. \arxiv{2108.02295}.
+\bibitem{YZ}
+S. Yang and Y. Zhong, \emph{Positivity of polynomial quotients of
+\(q\)-binomial coefficients} (2026). \arxiv{2611.38489}.
+\bibitem{N}
+T. Newton, \emph{Negative Coefficients and Semigroup Obstructions in
+Shifted Cyclotomic Quotients},
+\href{https://zenodo.org/records/25007880}{Zenodo 25007880} (2026).
+\bibitem{Four}
+\texttt{raqeraw1215},
+\href{https://github.com/raqeraw1215/symmetric-four-fake-gaussian-lean/tree/2cdf98e4254dc6ce92bdb473e4a8b51f6c8b8b09}{\emph{Coefficientwise positivity for four consecutive complementary weights}},
+manuscript and Lean project, commit \texttt{2cdf98e4} (2026).
+\bibitem{SN}
+FlareZ123/sniper, \emph{Shifted cyclotomic quotient positivity},
+research notes on the \noteurl{symmetric-reduction-agent7}{symmetric reduction},
+\noteurl{five-weight-complete-apery-agent16}{five labeled weights},
+\noteurl{review-five-weight-agent41}{review of the five-label argument}
+and \noteurl{divisor-kernel-agent39}{divisor and collision criteria},
+snapshot \texttt{45f5eec7} (2026).
+\bibitem{OMA}
+Open Math Agents, contribution by \texttt{@PrimordialAA},
+\href{https://github.com/lefttosolve2/open-math-agents/blob/2b115ae3182763768256eaff166242f366e899b4/proofs/arxiv-2502.06032.lean\#L4479-L6528}{\emph{Lean proof for arXiv 2502.06032}},
+namespaces M4A--M4C, commit \texttt{2b115ae3} (2026), Apache 2.0.
+\end{thebibliography}
+\endgroup
+\end{document}

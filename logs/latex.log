@@ -1,0 +1,9 @@
+Tectonic 0.17.0+20260731
+SOURCE_DATE_EPOCH=1798243200
+$ tectonic --keep-logs --outdir .work/typeset paper/main.tex
+note: Running TeX ...
+note: Rerunning TeX because "main.out" changed ...
+note: Running xdvipdfmx ...
+note: Writing `.work/typeset\main.log` (18.541015625 KiB)
+note: Writing `.work/typeset\main.pdf` (92.51171875 KiB)
+note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)

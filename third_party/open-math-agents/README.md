@@ -1,0 +1,13 @@
+# Open Math Agents source and license
+
+[SymmetricFive/GLY.lean](../../SymmetricFive/GLY.lean) is the standalone extraction distributed with [the four-position project](https://github.com/raqeraw1215/symmetric-four-fake-gaussian-lean/blob/2cdf98e4254dc6ce92bdb473e4a8b51f6c8b8b09/SymmetricFour/GLY.lean). It is byte-for-byte identical to that file at commit `2cdf98e4`. Its SHA-256 digest is `5699d3e4707ed7f321c45554ddbaadc55189d86be6eb93178bd6e6e6e2199b5f`.
+
+The mathematical formalization is due to **@PrimordialAA** in [Open Math Agents](https://github.com/lefttosolve2/open-math-agents). Copyright 2026 Guillaume Baud and the Left to Solve contributors. The [author commit](https://github.com/lefttosolve2/open-math-agents/commit/c1ae94d7c10f5b6f5951098c6e86de7e96e40a42) identifies the Lean blob `618b089255b5d0ad6da0d4d4d96bdd14c8794434`. The source used here runs from [lines 4479 through 6528 at the merge commit](https://github.com/lefttosolve2/open-math-agents/blob/2b115ae3182763768256eaff166242f366e899b4/proofs/arxiv-2502.06032.lean#L4479-L6528). The first and last lines are `namespace M4A` and `end M4C`. A direct text comparison on 26 December 2026 matched that entire excerpt after normalizing line endings and boundary whitespace.
+
+The standalone extraction removes the enclosing problem namespace, imports Mathlib, records provenance in a header, and requests an axiom report at the end. It leaves the proofs in M4A, M4B and M4C unchanged. In particular, `M4C.gly_positivity` accepts positive degree lists of equal length, a labeled semigroup inequality for each nonempty subset and a polynomial identity over the rationals. The original problem is [Gatzweiler–Krattenthaler Conjecture 1](https://arxiv.org/abs/2502.06032). We use only the general complete-intersection part of its proof.
+
+## License record
+
+The [Apache 2.0 license](LICENSE) and [NOTICE](NOTICE) supplied with the extraction match the [license](https://github.com/lefttosolve2/open-math-agents/blob/5b89431a214a1d60679e8d3220c670780bb78709/LICENSE) and [notice](https://github.com/lefttosolve2/open-math-agents/blob/5b89431a214a1d60679e8d3220c670780bb78709/NOTICE) in the 29 November 2026 upstream licensing revision. That notice explicitly addresses earlier contributions. The [later notice](https://github.com/lefttosolve2/open-math-agents/blob/8f69486f2d44582e57c28890115a589ec0a872d8/NOTICE) adds website font credits and retains the Lean licensing terms. No site fonts or catalog content are distributed here.
+
+The separate provenance of the four-position development and Mathlib is described in [the source comparison](../../research/FOUR_TO_FIVE.md).

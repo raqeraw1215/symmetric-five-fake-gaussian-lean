@@ -1,0 +1,40 @@
+All two-pair offset patterns (x,y,z,w,v) = [(0, 3, 2, 1, 4), (0, 3, 2, 4, 1), (1, 4, 2, 0, 3), (1, 4, 2, 3, 0)]
+Only possible three-way target offsets = [(0, 2, 4)]
+Equality candidate (z,x,y,w,v,M,N,C,absent divisor targets) = [(11, 9, 12, 10, 13, 36, 33, 46, [10, 13])]
+s=0, m=3, powers=(1, 1, 0, 1, 1), C=9
+  B = (1, 2, 4, 5) A = (8, 7, 5, 4)
+  (modulus, denominator count, numerator count) = [(1, 4, 4), (2, 2, 2), (4, 1, 2), (5, 1, 1)]
+  generators = (2, 4) missing weights by label = [2, 4] outside degrees = [8, 4]
+  degree = 12 subsets = 16
+s=1, m=7, powers=(1, 2, 1, 2, 1), C=15
+  B = (2, 3, 3, 4, 5, 5, 6) A = (13, 12, 12, 11, 10, 10, 9)
+  (modulus, denominator count, numerator count) = [(1, 7, 7), (2, 3, 4), (3, 3, 3), (4, 1, 2), (5, 2, 2), (6, 1, 2)]
+  generators = (2, 4, 6) missing weights by label = [2, 4, 6] outside degrees = [12, 12, 10, 10]
+  degree = 49 subsets = 128
+C=6 below the original bound gives coefficients [1,1,1,1,1].
+s=7, m=88 nonzero linear surplus rows (a,b,c) = {5: (1, 0, -1), 7: (0, 0, 1), 10: (1, 0, -1)}
+s=3, m=49, powers=(1, 2, 2, 2, 1), C=61
+  B = (4, 5, 5, 6, 6, 7, 7, 8) A = (57, 56, 56, 55, 55, 54, 54, 53)
+  (modulus, denominator count, numerator count) = [(1, 8, 8), (2, 4, 4), (3, 2, 3), (4, 2, 2), (5, 2, 2), (6, 2, 2), (7, 2, 2), (8, 1, 2)]
+  generators = (4, 6, 8) missing weights by label = [4, 6, 6, 8] outside degrees = [56, 56, 54, 54]
+  degree = 392 subsets = 256
+  16 of 254 ordered splits into complementary sublists are polynomial on both sides.
+s=5, m=63, powers=(1, 2, 2, 2, 1), C=79
+  B = (6, 7, 7, 8, 8, 9, 9, 10) A = (73, 72, 72, 71, 71, 70, 70, 69)
+  (modulus, denominator count, numerator count) = [(1, 8, 8), (2, 4, 4), (3, 3, 3), (4, 2, 2), (5, 1, 2), (6, 1, 2), (7, 2, 2), (8, 2, 2), (9, 2, 2), (10, 1, 2)]
+  generators = (6, 9) missing weights by label = [6, 9, 9] outside degrees = [72, 72, 69]
+  degree = 504 subsets = 256
+  0 of 254 ordered splits into complementary sublists are polynomial on both sides.
+s=7, m=639, powers=(1, 2, 2, 2, 1), C=659
+  B = (8, 9, 9, 10, 10, 11, 11, 12) A = (651, 650, 650, 649, 649, 648, 648, 647)
+  (modulus, denominator count, numerator count) = [(1, 8, 8), (2, 4, 4), (3, 3, 3), (4, 2, 2), (5, 2, 2), (6, 1, 2), (8, 1, 2), (9, 2, 2), (10, 2, 2), (11, 2, 2), (12, 1, 2)]
+  generators = (8, 12) missing weights by label = [8, 12] outside degrees = [648, 648]
+  degree = 5112 subsets = 256
+  0 of 254 ordered splits into complementary sublists are polynomial on both sides.
+s=7, m=88, powers=(1, 2, 1, 2, 1), C=108
+  B = (8, 9, 9, 10, 11, 11, 12) A = (100, 99, 99, 98, 97, 97, 96)
+  (modulus, denominator count, numerator count) = [(1, 7, 7), (2, 3, 3), (3, 3, 3), (4, 2, 2), (5, 1, 1), (6, 1, 1), (8, 1, 1), (9, 2, 2), (10, 1, 1), (11, 2, 2), (12, 1, 1)]
+  generators = (8, 12) missing weights by label = [] outside degrees = []
+  degree = 616 subsets = 128
+Newton's length-19 example has degree 336, minimum coefficient 1, and 21 represented labels for 22 selected labels.
+All examples passed.

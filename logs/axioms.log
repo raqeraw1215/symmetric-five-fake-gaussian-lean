@@ -1,0 +1,64 @@
+2026-12-26T05:37:19+00:00 LEAN_NUM_THREADS=1
+$ lake env lean -o .lake/build/lib/lean/Audit.olean Audit.lean
+def SymmetricFive.product5 : ℕ → ℕ → ℕ → ℕ → ℤ[X] :=
+fun s a b c =>
+  (1 - X ^ (s + 1)) ^ a * (1 - X ^ (s + 2)) ^ b * (1 - X ^ (s + 3)) ^ c * (1 - X ^ (s + 4)) ^ b * (1 - X ^ (s + 5)) ^ a
+structure SymmetricFive.Window {r : ℕ} (s C : ℕ) (A B : Fin r → ℕ) : Prop
+number of parameters: 5
+fields:
+  SymmetricFive.Window.bounds : ∀ (i : Fin r), s + 1 ≤ B i ∧ B i ≤ s + 5
+  SymmetricFive.Window.comp : ∀ (i : Fin r), A i + B i = C
+  SymmetricFive.Window.pos : ∀ (i : Fin r), 0 < A i
+  SymmetricFive.Window.counts : ∀ (d : ℕ), 0 < d → #(SymmetricFive.multiples B d) ≤ #(SymmetricFive.multiples A d)
+constructor:
+  SymmetricFive.Window.mk {r s C : ℕ} {A B : Fin r → ℕ} (bounds : ∀ (i : Fin r), s + 1 ≤ B i ∧ B i ≤ s + 5)
+    (comp : ∀ (i : Fin r), A i + B i = C) (pos : ∀ (i : Fin r), 0 < A i)
+    (counts : ∀ (d : ℕ), 0 < d → #(SymmetricFive.multiples B d) ≤ #(SymmetricFive.multiples A d)) :
+    SymmetricFive.Window s C A B
+def M4A.inSemigroup : Finset ℕ → ℕ → Prop :=
+fun S n => ∃ c, (∀ x ∈ c.support, x ∈ S) ∧ (c.sum fun x k => k * x) = n
+SymmetricFive.semigroup_five {r s C : ℕ} {A B : Fin r → ℕ} (W : SymmetricFive.Window s C A B) (I : Finset (Fin r)) :
+  #I ≤ #{k | M4A.inSemigroup (image B I) (A k)}
+SymmetricFive.complementary_five_of_pos {r s C : ℕ} (A B : Fin r → ℕ)
+  (bounds : ∀ (i : Fin r), s + 1 ≤ B i ∧ B i ≤ s + 5) (comp : ∀ (i : Fin r), A i + B i = C)
+  (pos : ∀ (i : Fin r), 0 < A i) (F : ℤ[X]) (hF : (∏ i, (1 - X ^ B i)) * F = ∏ i, (1 - X ^ A i)) (k : ℕ) : 0 ≤ F.coeff k
+SymmetricFive.complementary_five {r s C : ℕ} (A B : Fin r → ℕ) (bounds : ∀ (i : Fin r), s + 1 ≤ B i ∧ B i ≤ s + 5)
+  (comp : ∀ (i : Fin r), A i + B i = C) (large : 2 * s + 7 ≤ C) (F : ℤ[X])
+  (hF : (∏ i, (1 - X ^ B i)) * F = ∏ i, (1 - X ^ A i)) (k : ℕ) : 0 ≤ F.coeff k
+SymmetricFive.symmetric_five (s m a b c : ℕ) (hm : 0 < m) (F : ℤ[X])
+  (hF : SymmetricFive.product5 s a b c * F = SymmetricFive.product5 (m + s) a b c) (k : ℕ) : 0 ≤ F.coeff k
+'SymmetricFive.counts_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricFive.coins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricFive.Window.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricFive.Window.spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricFive.Window.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricFive.Window.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricFive.Window.avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricFive.Window.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricFive.Window.three_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricFive.Window.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricFive.Window.disjoint_targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricFive.Window.missing_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricFive.Window.hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricFive.semigroup_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M4C.gly_positivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricFive.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricFive.complementary_five_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricFive.complementary_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricFive.symmetric_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementAudit.expanded_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementAudit.expanded_complementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementAudit.four_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code 0 (24.1 s)
+$ lake env lean Certificates.lean
+'SymmetricFive.Window.labeled_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricFive.testModuli_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricFive.counts_from_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricFive.polynomial_of_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricFive.eight_tests_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricFive.labeled_semigroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricFive.certified_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricFive.example_61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymmetricFive.example_79' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code 0 (23.9 s)
+Checked 31 dependency lists against the allowlist.

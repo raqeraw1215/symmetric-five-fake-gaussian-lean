@@ -1,0 +1,4 @@
+# Preserve the audited bytes, including upstream notices and build logs.
+* -text
+*.pdf binary
+*.zip binary

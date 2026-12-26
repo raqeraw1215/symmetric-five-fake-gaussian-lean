@@ -1,0 +1,15 @@
+2026-12-26T05:38:07+00:00 LEAN_NUM_THREADS=1
+$ lake env leanchecker --verbose SymmetricFive Audit Certificates
+replaying Certificates
+replaying Audit
+replaying SymmetricFive
+replaying SymmetricFive.Window
+replaying SymmetricFive.Pack
+replaying SymmetricFive.Hall
+replaying SymmetricFive.GLY
+replaying SymmetricFive.Geometry
+replaying SymmetricFive.Finite
+replaying SymmetricFive.Counts
+replaying SymmetricFive.Coins
+Exit code 0 (167.2 s)
+Replayed all 11 modules against their imports.
